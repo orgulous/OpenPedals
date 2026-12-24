@@ -14,7 +14,7 @@ static PatchBus bus;
 static std::unique_ptr<Engine> engine;
 static double hz;
 static int channel;
-void twinSet(float l,float v,int bypass,float blend,const TwinPedal *pedals,int count){
+void openPedalsSet(float l,float v,int bypass,float blend,const OpenPedalsPedal *pedals,int count){
     Patch p;
     p.level=l*.01f;
     p.master=v*.01f;
@@ -27,10 +27,10 @@ void twinSet(float l,float v,int bypass,float blend,const TwinPedal *pedals,int 
     }
     bus.publish(p);
 }
-float twinPeak(int i){return peak[i].exchange(0);}
-int twinRate(){return int(hz);}
-int twinFrames(){return frames.exchange(0);}
-int twinFault(){return fault.load();}
+float openPedalsPeak(int i){return peak[i].exchange(0);}
+int openPedalsRate(){return int(hz);}
+int openPedalsFrames(){return frames.exchange(0);}
+int openPedalsFault(){return fault.load();}
 static OSStatus render(AudioDeviceID,const AudioTimeStamp*,const AudioBufferList* in,
  const AudioTimeStamp*,AudioBufferList* out,const AudioTimeStamp*,void*){
     if(!out)return 0;
@@ -85,7 +85,7 @@ static void configureBuffer(int target) {
     }
 }
 
-void twinStop(){
+void openPedalsStop(){
     if(proc){AudioDeviceStop(dev,proc);AudioDeviceDestroyIOProcID(dev,proc);proc=nullptr;}
     // Leave changes made by another audio client in place.
     UInt32 current = 0;
@@ -95,8 +95,8 @@ void twinStop(){
     }
     previousFrames = requestedFrames = 0;
 }
-int twinStart(int ch, int bufferFrames){
-    twinStop();fault=0;frames=0;channel=ch;engine=std::make_unique<Engine>();
+int openPedalsStart(int ch, int bufferFrames){
+    openPedalsStop();fault=0;frames=0;channel=ch;engine=std::make_unique<Engine>();
     AudioObjectPropertyAddress a{kAudioHardwarePropertyDevices,kAudioObjectPropertyScopeGlobal,0};
     UInt32 size=0;
     if(AudioObjectGetPropertyDataSize(kAudioObjectSystemObject,&a,0,nullptr,&size))return 1;
@@ -119,7 +119,7 @@ int twinStart(int ch, int bufferFrames){
         if(scope==kAudioDevicePropertyScopeInput&&fmt.mChannelsPerFrame<=unsigned(ch))return 3;
     }
     configureBuffer(bufferFrames);
-    if(AudioDeviceCreateIOProcID(dev,render,nullptr,&proc)){twinStop();return 4;}
-    if(AudioDeviceStart(dev,proc)){twinStop();return 4;}
+    if(AudioDeviceCreateIOProcID(dev,render,nullptr,&proc)){openPedalsStop();return 4;}
+    if(AudioDeviceStart(dev,proc)){openPedalsStop();return 4;}
     return 0;
 }

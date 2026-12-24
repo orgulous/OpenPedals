@@ -1,17 +1,17 @@
-# Twin 0.9.3 for Apple Silicon
+# OpenPedals 0.9.3 for Apple Silicon
 
-Twin processes a live guitar through iRig USB and sends mono audio to both interface outputs. It does not record or play reference tracks. The app needs macOS Ventura 13 or newer. Build.command uses Apple's Command Line Tools to run the numerical tests, build and locally sign build/Twin.app, back up the previous app and open the new one. Use `bash Build.command --no-open` to build without launching.
+OpenPedals processes a live guitar through iRig USB and sends mono audio to both interface outputs. It does not record or play reference tracks. The app needs macOS Ventura 13 or newer. Build.command uses Apple's Command Line Tools to run the numerical tests, build and locally sign build/OpenPedals.app, back up the previous app and open the new one. Use `bash Build.command --no-open` to build without launching.
 
 ## Play
 
 1. Connect the Jazzmaster to the iRig USB. Set the interface to FX and connect AMP OUT to the Orange instrument input. Start with the amp on clean, volume low, EQ at noon and reverb low.
-2. Open Twin, click Start input and allow microphone access. Strum and adjust iRig gain so the IN meter moves without hitting red. Master starts at 12%. Raise the amp volume slowly.
+2. Open OpenPedals, click Start input and allow microphone access. Strum and adjust iRig gain so the IN meter moves without hitting red. Master starts at 12%. Raise the amp volume slowly.
 3. Click any preset across the top. Follow the cables from Guitar to Amp. Click a pedal to see what it does and adjust its controls. Save copy before changing presets if you want to keep edits. Reset reloads the selected chain. Bypass passes the guitar through with master attenuation.
-4. Stop input before disconnecting the device. The header has dedicated buffer buttons. Changing the size while playing briefly restarts input. Device uses the interface setting. The status line shows the actual frame count. Settings contains New chain and Open presets. Twin requests 64 frames by default. Try 128 if audio crackles. The buffer is shared with other iRig clients. Twin tries to restore its previous value on stop.
+4. Stop input before disconnecting the device. The header has dedicated buffer buttons. Changing the size while playing briefly restarts input. Device uses the interface setting. The status line shows the actual frame count. Settings contains New chain and Open presets. OpenPedals requests 64 frames by default. Try 128 if audio crackles. The buffer is shared with other iRig clients. OpenPedals tries to restore its previous value on stop.
 
 ## Sounds
 
-Twin starts on Sometimes with the saved 8768D settings. The matching saved file stays on disk.
+OpenPedals starts on Sometimes with the saved 8768D settings. The matching saved file stays on disk.
 
 - **Love — Alone Again Or.** A clean interpretation of the opening acoustic guitar on Forever Changes. Try the middle pickup with tone at 8. Pick over that pickup. The broad EQ lift is centered at 1.05 kHz to emphasize the ringing notes in the voice memo. Acoustic shapes body resonance and pick attack before compression, a gentle mid lift, tape and a short plate tail.
 
@@ -31,7 +31,7 @@ There are 20 effects and up to 16 independent slots. The models are approximatio
 
 ## Files
 
-Save copy writes to ~/Library/Application Support/Twin/Presets. Each JSON file needs a unique name, track, hint, level and routing. Routing contains a blend percentage and a list of blocks in path order. Paths 0, 1, 2 and 3 correspond to shared input, top, bottom and shared output. Each block has an effect, path, a, b, level and enabled. The numbers a and b are the two effect controls, from 0 to 100. See Chain.swift for the mapping. Existing chain presets still load. Files without a chain are not playable.
+Save copy writes to ~/Library/Application Support/OpenPedals/Presets. Each JSON file needs a unique name, track, hint, level and routing. Routing contains a blend percentage and a list of blocks in path order. Paths 0, 1, 2 and 3 correspond to shared input, top, bottom and shared output. Each block has an effect, path, a, b, level and enabled. The numbers a and b are the two effect controls, from 0 to 100. See Chain.swift for the mapping. Existing chain presets still load. Files without a chain are not playable.
 
 Presets holds the bundled sounds. Inactive Presets holds the two Hendrix chains outside the app. To restore one, copy its JSON to the folder shown by Open presets. Reference memos stay outside the app.
 

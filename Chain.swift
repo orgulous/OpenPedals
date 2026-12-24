@@ -76,8 +76,8 @@ struct Block: Codable, Equatable {
     var valid:Bool {
         (0...3).contains(path) && [a,b,level].allSatisfy{ (0...100).contains($0) }
     }
-    var bridge:TwinPedal {
-        TwinPedal(kind:effect.rawValue,path:Int32(path),a:Float(a),b:Float(b),
+    var bridge:OpenPedalsPedal {
+        OpenPedalsPedal(kind:effect.rawValue,path:Int32(path),a:Float(a),b:Float(b),
                   level:Float(level),on:enabled ? 1 : 0)
     }
 }

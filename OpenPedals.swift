@@ -24,7 +24,7 @@ struct Tone: Codable, Equatable {
 }
 
 final class Rig: ObservableObject {
-    let folder = FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent("Twin/Presets")
+    let folder = FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent("OpenPedals/Presets")
     @Published var bank = [Tone]()
     @Published var tone = Tone.empty { didSet {apply()} }
     @Published var master = 12.0 { didSet { apply() } }
@@ -42,7 +42,15 @@ final class Rig: ObservableObject {
     var lastAudio = Date()
     init() {
         do {
-            try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+            let fm = FileManager.default
+            let old = folder.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Twin/Presets")
+            let migrate = !fm.fileExists(atPath:folder.path)
+            try fm.createDirectory(at:folder,withIntermediateDirectories:true)
+            if migrate, fm.fileExists(atPath:old.path) {
+                for file in try fm.contentsOfDirectory(at:old,includingPropertiesForKeys:nil) where file.pathExtension.lowercased()=="json" {
+                    try fm.copyItem(at:file,to:folder.appendingPathComponent(file.lastPathComponent))
+                }
+            }
             reload()
             choose(selected)
         } catch { warning = error.localizedDescription }
@@ -103,13 +111,13 @@ final class Rig: ObservableObject {
         let patch=tone.routing
         let pedals=patch.blocks.map(\.bridge)
         pedals.withUnsafeBufferPointer { buffer in
-            twinSet(Float(tone.level),Float(master),bypass ? 1 : 0,Float(patch.blend),
+            openPedalsSet(Float(tone.level),Float(master),bypass ? 1 : 0,Float(patch.blend),
                     buffer.baseAddress,Int32(buffer.count))
 
         }
     }
     func stop(_ text:String = "Input off") {
-        twinStop()
+        openPedalsStop()
         live = false
         input = 0
         output = 0
@@ -121,10 +129,10 @@ final class Rig: ObservableObject {
         bufferFrames=size
         guard live else {return}
         // Core Audio negotiates the device size before starting the stream.
-        // twinStart stops the previous stream and restores its buffer first.
-        if twinStart(0,Int32(size)) != 0 {
+        // openPedalsStart stops the previous stream and restores its buffer first.
+        if openPedalsStart(0,Int32(size)) != 0 {
             bufferFrames=previous
-            if twinStart(0,Int32(previous)) != 0 {
+            if openPedalsStart(0,Int32(previous)) != 0 {
                 stop("Could not restart iRig USB. Reconnect and start input again.")
                 return
             }
@@ -138,9 +146,9 @@ final class Rig: ObservableObject {
         AVCaptureDevice.requestAccess(for:.audio) { allowed in
             DispatchQueue.main.async {
                 self.pending = false
-                guard allowed else {self.status = "Allow Twin in System Settings → Privacy & Security → Microphone";return}
+                guard allowed else {self.status = "Allow OpenPedals in System Settings → Privacy & Security → Microphone";return}
                 self.apply()
-                let code = twinStart(0, Int32(self.bufferFrames))
+                let code = openPedalsStart(0, Int32(self.bufferFrames))
                 let errors = ["","Connect iRig USB and retry","Set iRig USB to 48 kHz in Audio MIDI Setup","No guitar input","Can't start iRig USB. Close other audio apps and retry."]
                 if code != 0 {self.status = errors[Int(code)];return}
                 self.live = true
@@ -153,15 +161,15 @@ final class Rig: ObservableObject {
         count += 1
         if count % 40 == 0 { reload() }
         guard live else {return}
-        if twinFault() != 0 {stop("Input unavailable. Reconnect the iRig.");return}
-        let frames = twinFrames()
+        if openPedalsFault() != 0 {stop("Input unavailable. Reconnect the iRig.");return}
+        let frames = openPedalsFrames()
         if frames > 0 {
             lastAudio = Date()
-            status = "iRig USB   /   \(twinRate()) Hz   /   \(frames) frames"
+            status = "iRig USB   /   \(openPedalsRate()) Hz   /   \(frames) frames"
             if bufferFrames != 0 && frames != bufferFrames {status += " (requested \(bufferFrames))"}
         } else if Date().timeIntervalSince(lastAudio)>2 {stop("No audio. Reconnect iRig USB and restart input.");return}
-        input = max(input*0.78,Double(twinPeak(0)))
-        output = max(output*0.78,Double(twinPeak(1)))
+        input = max(input*0.78,Double(openPedalsPeak(0)))
+        output = max(output*0.78,Double(openPedalsPeak(1)))
     }
 }
 
@@ -234,7 +242,7 @@ struct Panel: View {
     }
     var header:some View {
         HStack(spacing:16){
-            Text("Twin").font(.system(size:30,weight:.black,design:.serif)).italic()
+            Text("OpenPedals").font(.system(size:23,weight:.black,design:.serif)).italic()
             VStack(spacing:4){ meter("IN",rig.input); meter("OUT",rig.output) }.frame(maxWidth:210)
             Spacer()
             bufferControl
@@ -277,8 +285,8 @@ struct Panel: View {
         }
     }
 }
-@main struct TwinApp: App {
+@main struct OpenPedalsApp: App {
     var body: some Scene {
-        Window("Twin",id:"board"){Panel()}.windowResizability(.contentMinSize)
+        Window("OpenPedals",id:"board"){Panel()}.windowResizability(.contentMinSize)
     }
 }
