@@ -1,0 +1,28 @@
+{
+  "name": "Jimi Hendrix",
+  "track": "All Along the Watchtower",
+  "era": "1968 · Opening lead",
+  "hint": "Bridge pickup   /   Volume 8   /   Tone 8   /   Try Wah depth 65 for the wah solo",
+  "level": 57,
+  "routing": {
+    "blend": 0,
+    "blocks": [
+      {
+        "effect": "wah",
+        "path": 0,
+        "a": 0,
+        "b": 49,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "face",
+        "path": 0,
+        "a": 49,
+        "b": 61,
+        "level": 50,
+        "enabled": true
+      }
+    ]
+  }
+}

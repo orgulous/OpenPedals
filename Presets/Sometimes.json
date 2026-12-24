@@ -1,0 +1,68 @@
+{
+  "name": "My Bloody Valentine",
+  "track": "Sometimes",
+  "era": "1991 · Loveless",
+  "hint": "Middle pickup   /   Volume 9   /   Tone 8   /   Let the strings ring between strums",
+  "level": 38,
+  "routing": {
+    "blend": 81,
+    "blocks": [
+      {
+        "a": 64,
+        "b": 47,
+        "effect": "compression",
+        "enabled": true,
+        "level": 69,
+        "path": 1
+      },
+      {
+        "a": 56,
+        "b": 21,
+        "effect": "doubleTrack",
+        "enabled": true,
+        "level": 50,
+        "path": 1
+      },
+      {
+        "a": 75,
+        "b": 48,
+        "effect": "muff",
+        "enabled": true,
+        "level": 37,
+        "path": 2
+      },
+      {
+        "a": 20,
+        "b": 30,
+        "effect": "rat",
+        "enabled": true,
+        "level": 65,
+        "path": 2
+      },
+      {
+        "a": 38,
+        "b": 85,
+        "effect": "combo",
+        "enabled": true,
+        "level": 50,
+        "path": 2
+      },
+      {
+        "a": 95,
+        "b": 72,
+        "effect": "eq",
+        "enabled": true,
+        "level": 76,
+        "path": 3
+      },
+      {
+        "a": 13,
+        "b": 54,
+        "effect": "plate",
+        "enabled": true,
+        "level": 50,
+        "path": 3
+      }
+    ]
+  }
+}

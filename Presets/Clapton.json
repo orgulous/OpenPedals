@@ -1,0 +1,76 @@
+{
+  "name": "Eric Clapton",
+  "track": "While My Guitar Gently Weeps",
+  "era": "1968 · Studio lead",
+  "hint": "Neck pickup   /   Volume 10   /   Tone 6–7",
+  "level": 41,
+  "routing": {
+    "blend": 0,
+    "blocks": [
+      {
+        "effect": "pickup",
+        "path": 0,
+        "a": 50,
+        "b": 50,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "compression",
+        "path": 0,
+        "a": 65,
+        "b": 50,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "preamp",
+        "path": 0,
+        "a": 94,
+        "b": 50,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "combo",
+        "path": 0,
+        "a": 50,
+        "b": 95,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "eq",
+        "path": 0,
+        "a": 56,
+        "b": 79,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "tape",
+        "path": 0,
+        "a": 50,
+        "b": 60,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "doubleTrack",
+        "path": 0,
+        "a": 25,
+        "b": 26,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "plate",
+        "path": 0,
+        "a": 30,
+        "b": 60,
+        "level": 50,
+        "enabled": true
+      }
+    ]
+  }
+}

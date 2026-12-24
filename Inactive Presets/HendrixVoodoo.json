@@ -1,0 +1,29 @@
+{
+  "name": "Jimi Hendrix · Voodoo",
+  "artist": "Jimi Hendrix",
+  "track": "Voodoo Child (Slight Return)",
+  "era": "1968 · Wah riff",
+  "hint": "Neck pickup   /   Volume 9–10   /   Tone 9   /   Accent the muted strokes",
+  "level": 44,
+  "routing": {
+    "blend": 0,
+    "blocks": [
+      {
+        "effect": "wah",
+        "path": 0,
+        "a": 85,
+        "b": 60,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "face",
+        "path": 0,
+        "a": 64,
+        "b": 68,
+        "level": 50,
+        "enabled": true
+      }
+    ]
+  }
+}

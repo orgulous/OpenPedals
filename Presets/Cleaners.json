@@ -1,0 +1,68 @@
+{
+  "name": "Cleaners from Venus",
+  "track": "Jangle",
+  "era": "Cassette pop",
+  "hint": "Bridge pickup   /   Volume 9   /   Tone 9   /   Pick lightly and let the open strings ring",
+  "level": 56,
+  "routing": {
+    "blend": 0,
+    "blocks": [
+      {
+        "effect": "boost",
+        "path": 0,
+        "a": 32,
+        "b": 92,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "compression",
+        "path": 0,
+        "a": 72,
+        "b": 68,
+        "level": 58,
+        "enabled": true
+      },
+      {
+        "effect": "eq",
+        "path": 0,
+        "a": 10,
+        "b": 75,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "chorus",
+        "path": 0,
+        "a": 48,
+        "b": 32,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "tape",
+        "path": 0,
+        "a": 40,
+        "b": 94,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "echo",
+        "path": 0,
+        "a": 19,
+        "b": 11,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "plate",
+        "path": 0,
+        "a": 18,
+        "b": 40,
+        "level": 50,
+        "enabled": true
+      }
+    ]
+  }
+}

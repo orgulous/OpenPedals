@@ -1,0 +1,6 @@
+build/
+References/
+Previews/
+.DS_Store
+*.m4a
+.env*
