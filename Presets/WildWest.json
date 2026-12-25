@@ -1,0 +1,68 @@
+{
+  "name": "Wild West",
+  "track": "High Noon",
+  "era": "Western cinema",
+  "hint": "Bridge pickup   /   Tone 8   /   Pick low strings close to the bridge and let the notes hang",
+  "level": 54,
+  "routing": {
+    "blend": 0,
+    "blocks": [
+      {
+        "effect": "boost",
+        "path": 0,
+        "a": 29,
+        "b": 81,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "compression",
+        "path": 0,
+        "a": 47,
+        "b": 61,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "combo",
+        "path": 0,
+        "a": 25,
+        "b": 76,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "eq",
+        "path": 0,
+        "a": 66,
+        "b": 65,
+        "level": 83,
+        "enabled": true
+      },
+      {
+        "effect": "tremolo",
+        "path": 0,
+        "a": 29,
+        "b": 29,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "echo",
+        "path": 0,
+        "a": 34,
+        "b": 12,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "spring",
+        "path": 0,
+        "a": 52,
+        "b": 68,
+        "level": 50,
+        "enabled": true
+      }
+    ]
+  }
+}

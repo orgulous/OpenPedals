@@ -1,0 +1,69 @@
+{
+  "name": "Eric Clapton · Dominos",
+  "artist": "Eric Clapton",
+  "track": "Why Does Love Got to Be So Sad?",
+  "era": "1970 · Derek and the Dominos",
+  "hint": "Bridge pickup   /   Volume 10   /   Tone 10   /   Lower Boost gain for cleaner rhythm",
+  "level": 28,
+  "routing": {
+    "blend": 0,
+    "blocks": [
+      {
+        "effect": "pickup",
+        "path": 0,
+        "a": 100,
+        "b": 100,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "compression",
+        "path": 0,
+        "a": 56,
+        "b": 75,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "boost",
+        "path": 0,
+        "a": 44,
+        "b": 98,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "preamp",
+        "path": 0,
+        "a": 74,
+        "b": 55,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "combo",
+        "path": 0,
+        "a": 72,
+        "b": 96,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "eq",
+        "path": 0,
+        "a": 36,
+        "b": 77,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "eq",
+        "path": 0,
+        "a": 98,
+        "b": 73,
+        "level": 50,
+        "enabled": true
+      }
+    ]
+  }
+}

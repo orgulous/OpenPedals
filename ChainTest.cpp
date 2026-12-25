@@ -36,7 +36,7 @@ static void routing(float hz){
         assert(std::abs(rack->tick(.1f,hz)-expected)<1e-6f);
     }
     p.count=1;
-    for(int kind=Pickup;kind<=Acoustic;kind++){
+    for(int kind=Pickup;kind<=Spring;kind++){
         p.pedals[0]={kind,0,.7f,.55f,1,1};
         rack->load(p);
         unsigned seed=13;double energy=0;
@@ -70,7 +70,7 @@ static void routing(float hz){
     auto engine=std::make_unique<Engine>();
     p.level=.28f;p.master=.12f;
     for(int block=0;block<1000;block++){
-        if(block%7==0)p.pedals[0].kind=1+block%Acoustic;
+        if(block%7==0)p.pedals[0].kind=1+block%Spring;
         if(block>500)p.bypass=true;
         engine->begin(p);
         for(int i=0;i<64;i++){
@@ -79,7 +79,7 @@ static void routing(float hz){
             if(block>950)assert(std::abs(y-.0144f)<1e-5f);
         }
     }
-    printf("%.0f Hz: routing, all 20 effects, bypass, edits and order OK\n",hz);
+    printf("%.0f Hz: routing, all 22 effects, bypass, edits and order OK\n",hz);
 }
 int main(){
     snapshots();

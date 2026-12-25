@@ -8,7 +8,7 @@
 // Stored in signal order: common input, top row, bottom row, common output.
 // Swift's Effect.rawValue and these constants are the preset bridge ABI.
 enum Kind { Pickup=1, Compressor, Wah, Muff, Rat, DS, Heavy, Face, Screamer,
-            Preamp, Combo, MidEQ, Tape, DoubleTrack, PlateVerb, Echo, Boost, Cabinet, Chorus, Acoustic };
+            Preamp, Combo, MidEQ, Tape, DoubleTrack, PlateVerb, Echo, Boost, Cabinet, Chorus, Acoustic, Tremolo, Spring };
 constexpr int MaxPedals=16;
 struct Pedal {
     int kind=0, path=0;
@@ -92,6 +92,8 @@ struct Slot {
     Drive soft,soft2;
     HardClip hard;
     SmallAmp amp;
+    float dispersion[2][24]={};
+    Pole damping[2];
     float env=0,phase=0,drift=0;
     unsigned pos=0,valid=0;
     float envelope(float x,float hz,float attack,float release){
@@ -171,6 +173,34 @@ struct Slot {
             return (x+.78f*a*v)/(1+.53f*a);
         }
         case PlateVerb:return x+.35f*a*h.plate.tick(x,hz,.55f+.4f*b);
+        case Tremolo:{
+            phase+=(1.5f+7.5f*b)/hz;
+            if(phase>=1)phase-=1;
+            return x*(1-.5f*a*(1-std::cos(6.2831853f*phase)));
+        }
+        case Spring:{
+            // Two unequal spring paths. Dispersive allpasses spread each
+            // reflection in time, with treble loss on each round trip.
+            float send=x-bass.lp(x,165,hz);
+            float wet=0;
+            for(unsigned j=0;j<2;j++){
+                float* line=h.line+32768*j;
+                unsigned n=unsigned(hz*(j ? .0437f : .0313f));
+                float v=valid>=n ? line[(pos-n)&32767] : 0;
+                float k=j ? .71f : .81f;
+                for(float& state:dispersion[j]){
+                    float y=state-k*v;
+                    state=v+k*y;
+                    v=y;
+                }
+                v=damping[j].lp(v,j ? 4150 : 5300,hz);
+                line[pos]=send+(.46f+.47f*b)*v;
+                wet+=v;
+            }
+            pos=(pos+1)&32767;
+            if(valid<32768)++valid;
+            return x+.41f*a*wet;
+        }
         case Acoustic:{
             // Two damped resonances suggest an air cavity and a wooden top.
             float body=.30f*mid.bp(x,hz,112,.38f)+.41f*second.bp(x,hz,218,.52f);

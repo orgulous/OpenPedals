@@ -1,4 +1,4 @@
-# OpenPedals 0.9.3 for Apple Silicon
+# OpenPedals 0.9.7 for Apple Silicon
 
 OpenPedals processes a live guitar through iRig USB and sends mono audio to both interface outputs. It does not record or play reference tracks. The app needs macOS Ventura 13 or newer. Build.command uses Apple's Command Line Tools to run the numerical tests, build and locally sign build/OpenPedals.app, back up the previous app and open the new one. Use `bash Build.command --no-open` to build without launching.
 
@@ -11,11 +11,14 @@ OpenPedals processes a live guitar through iRig USB and sends mono audio to both
 
 ## Sounds
 
+- **Wild West — High Noon.** Use the bridge pickup. A bright boost and light compression feed a small combo and mid EQ. Tremolo pulses at about 3.7 Hz, tape echo adds a 115 ms slap, and spring reverb lets the sound trail away. Lower Spring Mix for a drier country twang.
+
 OpenPedals starts on Sometimes with the saved 8768D settings. The matching saved file stays on disk.
 
 - **Love — Alone Again Or.** A clean interpretation of the opening acoustic guitar on Forever Changes. Try the middle pickup with tone at 8. Pick over that pickup. The broad EQ lift is centered at 1.05 kHz to emphasize the ringing notes in the voice memo. Acoustic shapes body resonance and pick attack before compression, a gentle mid lift, tape and a short plate tail.
 
 - **Cleaners from Venus — Jangle.** The name describes the tone in the memo. Start on the bridge pickup. A treble boost, compression and a mid lift around 930 Hz feed a dry signal plus a gently pitch-shifted copy. Chorus Mix controls the shimmer. Tape saturation, a short echo and plate reverb finish the sound.
+- **Eric Clapton — Why Does Love Got to Be So Sad?** The blue preset targets the 1970 studio lead. Start with bridge pickup, volume 10 and tone 10. Compression and treble boost push softer notes into breakup, with two broad lifts around 1.45 and 2.69 kHz after the combo. Lower Boost Gain for clearer chords. This is an interpretation of the Strat and Champ setup described by [engineer Chuck Kirkpatrick](https://www.guitarworld.com/features/eric-clapton-in-the-1970s).
 - **Eric Clapton — While My Guitar Gently Weeps.** Use the neck pickup. Pickup shaping, compression, preamp, combo, mid EQ, tape saturation, doubling and plate reverb run left to right.
 - **My Bloody Valentine — Sometimes.** The same strum enters two rows. Clean carries compression and doubling. Muff carries fuzz, RAT distortion and a small amp. Their mix starts at 19% clean and 81% distorted. The EQ and plate after Mix affect both.
 
@@ -27,7 +30,7 @@ Choose **Edit pedal → Split before this pedal** to send the same signal down t
 
 The percentages at Mix show how much each row contributes. Slide fully left to hear only the top row or fully right for only the bottom. Everything after Mix affects the combined sound. Use **Edit pedal → Move to** to move a pedal between rows or outside the split. **Make one chain** runs both rows in series, top first.
 
-There are 20 effects and up to 16 independent slots. The models are approximations. Leave Cabinet filter out when using a real guitar speaker unless you want extra filtering.
+There are 22 effects and up to 16 independent slots. The models are approximations. Leave Cabinet filter out when using a real guitar speaker unless you want extra filtering.
 
 ## Files
 

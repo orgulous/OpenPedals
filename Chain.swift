@@ -3,7 +3,7 @@ import SwiftUI
 // Raw values match Kind in Effects/Chain.hpp.
 enum Effect: Int32, CaseIterable {
     case pickup=1, compression, wah, muff, rat, ds, heavy, face, screamer
-    case preamp, combo, eq, tape, doubleTrack, plate, echo, boost, cabinet, chorus, acoustic
+    case preamp, combo, eq, tape, doubleTrack, plate, echo, boost, cabinet, chorus, acoustic, tremolo, spring
     var info: (String,String,String,Double,Double) {
         switch self {
         case .pickup: return ("Pickup EQ","Bass cut","Brightness",50,50)
@@ -23,6 +23,8 @@ enum Effect: Int32, CaseIterable {
         case .plate: return ("Plate reverb","Mix","Decay",30,60)
         case .echo: return ("Tape echo","Mix","Delay time",25,40)
         case .boost: return ("Boost","Gain","Treble",36,50)
+        case .tremolo: return ("Tremolo","Depth","Speed",29,29)
+        case .spring: return ("Spring reverb","Mix","Decay",52,68)
         case .acoustic: return ("Acoustic","Body","Pick attack",62,64)
         case .chorus: return ("Chorus","Mix","Speed",48,32)
         case .cabinet: return ("Cabinet filter","Bass cut","Brightness",40,52)
@@ -33,6 +35,7 @@ enum Effect: Int32, CaseIterable {
         switch self {
         case .doubleTrack: return "Double"
         case .compression: return "Comp"
+        case .spring: return "Spring"
         case .plate: return "Plate"
         case .echo: return "Echo"
         case .tape: return "Tape"
@@ -126,6 +129,8 @@ struct Routing: Codable, Equatable {
 extension Effect {
     var sound: String {
         switch self {
+        case .spring: return "Gives picked notes a metallic splash. Raise Decay to lengthen the trail."
+        case .tremolo: return "Pulses the volume of ringing notes. Depth controls the size of each dip."
         case .acoustic: return "Body adds a woody resonance. Pick attack brings out the first instant of each note."
         case .pickup: return "Trims bass and shapes the sparkle before the next pedal."
         case .compression: return "Keeps fading notes audible. Raise return speed for a quicker recovery after each pick."
@@ -151,14 +156,15 @@ extension Effect {
     var paint:Color {
         switch self {
         case .boost,.compression,.pickup,.eq: return Color(red:0.60,green:0.84,blue:0.75)
-        case .wah,.chorus,.doubleTrack: return Color(red:0.52,green:0.76,blue:0.97)
+        case .tremolo,.wah,.chorus,.doubleTrack: return Color(red:0.52,green:0.76,blue:0.97)
         case .muff,.face,.ds,.heavy,.screamer,.rat: return Color(red:1,green:0.56,blue:0.48)
-        case .echo,.plate: return Color(red:0.76,green:0.68,blue:0.96)
+        case .spring,.echo,.plate: return Color(red:0.76,green:0.68,blue:0.96)
         default: return Color(red:0.97,green:0.76,blue:0.48)
         }
     }
     func display(_ value:Double,control:Int)->String {
         if self == .eq && control==0 {return "\(Int(730+20*value)) Hz"}
+        if self == .tremolo && control==1 {return String(format:"%.1f Hz",1.5+0.075*value)}
         if self == .echo && control==1 {return "\(Int(55+5*value)) ms"}
         return String(Int(value))
     }
