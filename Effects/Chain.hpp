@@ -8,7 +8,7 @@
 // Stored in signal order: common input, top row, bottom row, common output.
 // Swift's Effect.rawValue and these constants are the preset bridge ABI.
 enum Kind { Pickup=1, Compressor, Wah, Muff, Rat, DS, Heavy, Face, Screamer,
-            Preamp, Combo, MidEQ, Tape, DoubleTrack, PlateVerb, Echo, Boost, Cabinet, Chorus, Acoustic, Tremolo, Spring };
+            Preamp, Combo, MidEQ, Tape, DoubleTrack, PlateVerb, Echo, Boost, Cabinet, Chorus, Acoustic, Tremolo, Spring, Sparkle };
 constexpr int MaxPedals=16;
 struct Pedal {
     int kind=0, path=0;
@@ -200,6 +200,18 @@ struct Slot {
             pos=(pos+1)&32767;
             if(valid<32768)++valid;
             return x+.41f*a*wet;
+        }
+        case Sparkle:{
+            // Two gentle shelves ahead of compression leave the bass audible
+            // without letting the lowest strings dominate the detector.
+            float v=x-.89f*a*bass.lp(x,510,hz);
+            v-=.84f*a*extra.lp(v,580,hz);
+            // Reinforce the ringing mids with a small, bounded even harmonic
+            // component. Remove the rectifier's DC before the resonator.
+            float band=high.lp(v,1600,hz);
+            float harmonic=std::abs(band)*std::tanh(9.f*std::abs(band));
+            float acHarmonic=harmonic-dc.lp(harmonic,460,hz);
+            return v+b*.88f*mid.bp(v+.55f*acHarmonic,hz,1030,.68f);
         }
         case Acoustic:{
             // Two damped resonances suggest an air cavity and a wooden top.

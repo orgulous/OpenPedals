@@ -3,7 +3,7 @@ import SwiftUI
 // Raw values match Kind in Effects/Chain.hpp.
 enum Effect: Int32, CaseIterable {
     case pickup=1, compression, wah, muff, rat, ds, heavy, face, screamer
-    case preamp, combo, eq, tape, doubleTrack, plate, echo, boost, cabinet, chorus, acoustic, tremolo, spring
+    case preamp, combo, eq, tape, doubleTrack, plate, echo, boost, cabinet, chorus, acoustic, tremolo, spring, sparkle
     var info: (String,String,String,Double,Double) {
         switch self {
         case .pickup: return ("Pickup EQ","Bass cut","Brightness",50,50)
@@ -25,6 +25,7 @@ enum Effect: Int32, CaseIterable {
         case .boost: return ("Boost","Gain","Treble",36,50)
         case .tremolo: return ("Tremolo","Depth","Speed",29,29)
         case .spring: return ("Spring reverb","Mix","Decay",52,68)
+        case .sparkle: return ("String clarity","Bass cut","Ring",85,64)
         case .acoustic: return ("Acoustic","Body","Pick attack",62,64)
         case .chorus: return ("Chorus","Mix","Speed",48,32)
         case .cabinet: return ("Cabinet filter","Bass cut","Brightness",40,52)
@@ -35,6 +36,7 @@ enum Effect: Int32, CaseIterable {
         switch self {
         case .doubleTrack: return "Double"
         case .compression: return "Comp"
+        case .sparkle: return "Clarity"
         case .spring: return "Spring"
         case .plate: return "Plate"
         case .echo: return "Echo"
@@ -131,6 +133,7 @@ extension Effect {
         switch self {
         case .spring: return "Gives picked notes a metallic splash. Raise Decay to lengthen the trail."
         case .tremolo: return "Pulses the volume of ringing notes. Depth controls the size of each dip."
+        case .sparkle: return "Bass cut tames booming low strings. Ring brings out the chime of the upper notes."
         case .acoustic: return "Body adds a woody resonance. Pick attack brings out the first instant of each note."
         case .pickup: return "Trims bass and shapes the sparkle before the next pedal."
         case .compression: return "Keeps fading notes audible. Raise return speed for a quicker recovery after each pick."

@@ -1,0 +1,84 @@
+{
+  "name": "Badfinger",
+  "track": "Baby Blue",
+  "era": "1971 \u00b7 Straight Up",
+  "hint": "Bridge pickup   /   Volume 10   /   Tone 8   /   Pick firmly for crunch, ease off for cleaner chords",
+  "level": 44,
+  "routing": {
+    "blend": 30,
+    "blocks": [
+      {
+        "effect": "sparkle",
+        "path": 0,
+        "a": 36,
+        "b": 19,
+        "level": 56,
+        "enabled": true
+      },
+      {
+        "effect": "compression",
+        "path": 0,
+        "a": 38,
+        "b": 58,
+        "level": 54,
+        "enabled": true
+      },
+      {
+        "effect": "preamp",
+        "path": 1,
+        "a": 63,
+        "b": 37,
+        "level": 53,
+        "enabled": true
+      },
+      {
+        "effect": "combo",
+        "path": 1,
+        "a": 72,
+        "b": 51,
+        "level": 47,
+        "enabled": true
+      },
+      {
+        "effect": "eq",
+        "path": 1,
+        "a": 48,
+        "b": 70,
+        "level": 50,
+        "enabled": true
+      },
+      {
+        "effect": "boost",
+        "path": 2,
+        "a": 65,
+        "b": 86,
+        "level": 60,
+        "enabled": true
+      },
+      {
+        "effect": "doubleTrack",
+        "path": 2,
+        "a": 68,
+        "b": 15,
+        "level": 55,
+        "enabled": true
+      },
+      {
+        "effect": "tape",
+        "path": 3,
+        "a": 32,
+        "b": 78,
+        "level": 54,
+        "enabled": true
+      },
+      {
+        "effect": "plate",
+        "path": 3,
+        "a": 14,
+        "b": 31,
+        "level": 50,
+        "enabled": true
+      }
+    ]
+  }
+}

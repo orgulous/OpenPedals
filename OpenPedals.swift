@@ -16,6 +16,7 @@ struct Tone: Codable, Equatable {
         if artistName.hasPrefix("My Bloody") {return Color(red:1,green:0.48,blue:0.68)}
         if name.hasPrefix("Eric Clapton · Dominos") {return Color(red:0.54,green:0.79,blue:1)}
         if artistName.hasPrefix("Wild West") {return Color(red:0.96,green:0.55,blue:0.31)}
+        if artistName.hasPrefix("Badfinger") {return Color(red:0.46,green:0.87,blue:1)}
         if artistName.hasPrefix("Love") {return Color(red:0.98,green:0.86,blue:0.45)}
         if artistName.hasPrefix("Jimi") {return Color(red:0.76,green:0.66,blue:1)}
         return Color(red:1,green:0.69,blue:0.39)
@@ -75,7 +76,7 @@ final class Rig: ObservableObject {
                 else {bad.append(url.lastPathComponent)}
             }
         }
-        let order = ["My Bloody Valentine","Love","Cleaners from Venus","Eric Clapton","Eric Clapton · Dominos","Wild West"]
+        let order = ["My Bloody Valentine","Badfinger","Love","Cleaners from Venus","Eric Clapton","Eric Clapton · Dominos","Wild West"]
         next.sort { (order.firstIndex(of:$0.name) ?? order.count) < (order.firstIndex(of:$1.name) ?? order.count) }
         if next != bank { bank = next }
         let note = bad.isEmpty ? "" : "Skipped invalid or duplicate presets • " + bad.joined(separator:", ")
@@ -83,7 +84,7 @@ final class Rig: ObservableObject {
     }
     func choose(_ name:String) {
         guard let preset = bank.first(where:{$0.name == name}) else {return}
-        let focus:Effect = preset.name.hasPrefix("Eric Clapton · Dominos") ? .boost : .chorus
+        let focus:Effect = preset.name.hasPrefix("Eric Clapton · Dominos") ? .boost : (preset.name == "Badfinger" ? .preamp : .chorus)
         pedalIndex=preset.routing.blocks.firstIndex(where:{$0.effect == focus || $0.effect == .spring}) ?? 0
         selected = name
         tone = preset
@@ -198,27 +199,36 @@ struct Panel: View {
         }
     }
     var presets:some View {
-        let columns=Array(repeating:GridItem(.flexible(),spacing:10),count:min(6,max(1,rig.bank.count)))
-        return LazyVGrid(columns:columns,spacing:8){
-            ForEach(rig.bank,id:\.name){ tone in
-                let active=rig.selected==tone.name
-                Button { if !active {rig.choose(tone.name)} } label:{
-                    VStack(alignment:.leading,spacing:4) {
-                        HStack(spacing:6){
-                            Circle().fill(tone.color).frame(width:7,height:7)
-                            Text(tone.artist ?? tone.name).font(.callout.weight(.semibold))
-                                .lineLimit(1).minimumScaleFactor(0.72)
-                            Spacer(minLength:0)
-                            if active {Image(systemName:"checkmark").font(.caption.bold())}
-                        }
-                        Text(tone.track).font(.system(size:13,weight:.bold))
-                            .lineLimit(2).minimumScaleFactor(0.85)
-                    }.foregroundColor(active ? tone.color : Color(white:0.86))
-                        .padding(.horizontal,12).frame(height:58)
-                        .background(active ? tone.color.opacity(0.13) : Color.white.opacity(0.055))
-                        .cornerRadius(10)
-                        .overlay(RoundedRectangle(cornerRadius:10).stroke(active ? tone.color : .clear,lineWidth:1.5))
-                }.buttonStyle(.plain).help(tone.hint)
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators:true) {
+                HStack(spacing:10) {
+                    ForEach(rig.bank,id:\.name){ tone in
+                        let active=rig.selected==tone.name
+                        Button { if !active {rig.choose(tone.name)} } label:{
+                            VStack(alignment:.leading,spacing:4) {
+                                HStack(spacing:6){
+                                    Circle().fill(tone.color).frame(width:7,height:7)
+                                    Text(tone.artist ?? tone.name).font(.callout.weight(.semibold))
+                                        .lineLimit(1).minimumScaleFactor(0.72)
+                                    Spacer(minLength:0)
+                                    if active {Image(systemName:"checkmark").font(.caption.bold())}
+                                }
+                                Text(tone.track).font(.system(size:13,weight:.bold))
+                                    .lineLimit(2).minimumScaleFactor(0.85)
+                            }.foregroundColor(active ? tone.color : Color(white:0.86))
+                                .padding(.horizontal,12).frame(width:166,height:60)
+                                .background(active ? tone.color.opacity(0.13) : Color.white.opacity(0.055))
+                                .cornerRadius(10)
+                                .overlay(RoundedRectangle(cornerRadius:10).stroke(active ? tone.color : .clear,lineWidth:1.5))
+                        }.buttonStyle(.plain).help(tone.hint)
+                    }
+                }
+                .padding(.horizontal,2)
+                .padding(.vertical,3)
+            }
+            .frame(height:82,alignment:.top)
+            .onChange(of:rig.selected) { name in
+                if !name.isEmpty { withAnimation { proxy.scrollTo(name) } }
             }
         }
     }
@@ -245,7 +255,7 @@ struct Panel: View {
     }
     var header:some View {
         HStack(spacing:16){
-            Text("OpenPedals").font(.system(size:23,weight:.black,design:.serif)).italic()
+            Text("OpenPedals").font(.system(size:23,weight:.black,design:.serif)).italic().lineLimit(1).minimumScaleFactor(0.8)
             VStack(spacing:4){ meter("IN",rig.input); meter("OUT",rig.output) }.frame(maxWidth:210)
             Spacer()
             bufferControl

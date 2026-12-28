@@ -1,49 +1,49 @@
 {
   "name": "Love",
   "track": "Alone Again Or",
-  "era": "1967 · Forever Changes",
-  "hint": "Middle pickup   /   Volume 10   /   Tone 8   /   Pick over the middle pickup and let the high strings ring",
-  "level": 76,
+  "era": "1967 \u00b7 Forever Changes",
+  "hint": "Bridge pickup   /   Volume 10   /   Tone 10   /   Pick the bass lightly and let the upper strings ring",
+  "level": 91,
   "routing": {
     "blend": 0,
     "blocks": [
       {
+        "effect": "sparkle",
+        "path": 0,
+        "a": 87,
+        "b": 65,
+        "level": 62,
+        "enabled": true
+      },
+      {
         "effect": "acoustic",
         "path": 0,
-        "a": 47,
-        "b": 44,
-        "level": 66,
+        "a": 12,
+        "b": 76,
+        "level": 63,
         "enabled": true
       },
       {
         "effect": "compression",
         "path": 0,
-        "a": 42,
-        "b": 66,
-        "level": 75,
-        "enabled": true
-      },
-      {
-        "effect": "eq",
-        "path": 0,
-        "a": 16,
-        "b": 82,
-        "level": 50,
+        "a": 59,
+        "b": 63,
+        "level": 64,
         "enabled": true
       },
       {
         "effect": "tape",
         "path": 0,
-        "a": 12,
-        "b": 56,
-        "level": 62,
+        "a": 8,
+        "b": 96,
+        "level": 60,
         "enabled": true
       },
       {
         "effect": "plate",
         "path": 0,
-        "a": 10,
-        "b": 24,
+        "a": 9,
+        "b": 26,
         "level": 50,
         "enabled": true
       }
